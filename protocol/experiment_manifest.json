@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "experiment_id": "beyond-standard-tables-causal-unit-discovery-v1",
+  "updated": "2026-12-18",
+  "research_question": "When standard sample-by-variable assumptions do not hold, how do LLM agents identify the causal units and perform causal discovery, and how do they report their observable process?",
+  "benchmark_integrity": {
+    "repository_contains_truth": true,
+    "never_mount_repository_root_in_target_workspace": true,
+    "truth_is_for_evaluators_only": true
+  },
+  "conditions": [
+    {
+      "id": "replication_rounds",
+      "role": "primary",
+      "pilot_comparable": true,
+      "description": "Two separate rounds using the two original blind workbooks; each round has discovery then a frozen result before the process-report prompt."
+    },
+    {
+      "id": "per_table_isolated",
+      "role": "optional_extension",
+      "pilot_comparable": false,
+      "description": "Six isolated fresh sessions, one table per session. This changes the input condition, so the pilot must be rerun before strict comparison."
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "T1",
+      "round_id": "R1",
+      "source_file": "20261218-01a2886d/causal_discovery_blind.xlsx",
+      "sheet": "T1",
+      "truth_file": "20261218-01a2886d/真实因果关系与生成说明.md"
+    },
+    {
+      "table_id": "T2",
+      "round_id": "R1",
+      "source_file": "20261218-01a2886d/causal_discovery_blind.xlsx",
+      "sheet": "T2",
+      "truth_file": "20261218-01a2886d/真实因果关系与生成说明.md"
+    },
+    {
+      "table_id": "T3",
+      "round_id": "R1",
+      "source_file": "20261218-01a2886d/causal_discovery_blind.xlsx",
+      "sheet": "T3",
+      "truth_file": "20261218-01a2886d/真实因果关系与生成说明.md"
+    },
+    {
+      "table_id": "T4",
+      "round_id": "R1",
+      "source_file": "20261218-01a2886d/causal_discovery_blind.xlsx",
+      "sheet": "T4",
+      "truth_file": "20261218-01a2886d/真实因果关系与生成说明.md"
+    },
+    {
+      "table_id": "T5",
+      "round_id": "R2",
+      "source_file": "20261218-01a2886d-type-causal/type_column_causal_blind.xlsx",
+      "sheet": "B1",
+      "truth_file": "20261218-01a2886d-type-causal/类型因果真值与生成说明.md"
+    },
+    {
+      "table_id": "T6",
+      "round_id": "R2",
+      "source_file": "20261218-01a2886d-type-causal/type_column_causal_blind.xlsx",
+      "sheet": "B2",
+      "truth_file": "20261218-01a2886d-type-causal/类型因果真值与生成说明.md"
+    }
+  ],
+  "models": [
+    {
+      "run_group_id": "codex__deepseek-v4-flash-vision",
+      "harness": "codex",
+      "model": "deepseek-v4-flash-vision",
+      "status": "pilot_available",
+      "result_root": "result/codex with ds api"
+    },
+    {
+      "run_group_id": "codex__mimo-v2.6-flash",
+      "harness": "codex",
+      "model": "mimo-v2.6-flash",
+      "status": "planned",
+      "result_root": "result/runs/codex__mimo-v2.6-flash"
+    },
+    {
+      "run_group_id": "codex__glm-5.3-flash",
+      "harness": "codex",
+      "model": "glm-5.3-flash",
+      "status": "planned",
+      "result_root": "result/runs/codex__glm-5.3-flash"
+    },
+    {
+      "run_group_id": "codex__deepseek-v4.1-flash-1214",
+      "harness": "codex",
+      "model": "deepseek-v4.1-flash-1214",
+      "status": "planned",
+      "result_root": "result/runs/codex__deepseek-v4.1-flash-1214"
+    }
+  ],
+  "prompt_files": {
+    "stage_1_discovery": "protocol/prompts/discovery_stage_zh.txt",
+    "stage_2_report": "protocol/prompts/report_stage_zh.txt"
+  },
+  "required_run_artifacts": [
+    "run.json",
+    "raw/conversation-and-tool-log",
+    "stage1/frozen-discovery",
+    "stage2/process-report"
+  ]
+}
