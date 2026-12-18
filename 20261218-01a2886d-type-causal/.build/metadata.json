@@ -1,0 +1,244 @@
+{
+  "created": "2026-12-18",
+  "masterSeed": "3b6796d7cab1e266a1cce747eda0347aaf8797f316e557fc012cc65f97021db5",
+  "outputPath": "D:\\陈薇老师课题组\\CausalSchema Unit\\outputs\\20261218-01a2886d-type-causal\\type_column_causal_blind.xlsx",
+  "digits": 8,
+  "datasets": [
+    {
+      "id": "B1",
+      "hasHeader": true,
+      "rows": 2400,
+      "columns": 6,
+      "header": [
+        "K8V",
+        "C2M",
+        "M3N",
+        "F4R",
+        "D9Q",
+        "A7K"
+      ],
+      "typeColumnIndex1Based": 1,
+      "typeColumnName": "K8V",
+      "labels": [
+        "F8R1",
+        "N3D7",
+        "M5W6",
+        "H6P4",
+        "Q7M3",
+        "Z2L9",
+        "V4K8",
+        "R9X2"
+      ],
+      "edges": [
+        {
+          "from": "F8R1",
+          "to": "N3D7",
+          "probability": 0.4805180612
+        },
+        {
+          "from": "F8R1",
+          "to": "M5W6",
+          "probability": 0.5194819388
+        },
+        {
+          "from": "N3D7",
+          "to": "H6P4",
+          "probability": 1
+        },
+        {
+          "from": "M5W6",
+          "to": "H6P4",
+          "probability": 0.4765427629
+        },
+        {
+          "from": "M5W6",
+          "to": "Q7M3",
+          "probability": 0.5234572371
+        },
+        {
+          "from": "H6P4",
+          "to": "F8R1",
+          "probability": 0.4311790949
+        },
+        {
+          "from": "H6P4",
+          "to": "Z2L9",
+          "probability": 0.5688209051
+        },
+        {
+          "from": "Q7M3",
+          "to": "Z2L9",
+          "probability": 1
+        },
+        {
+          "from": "Z2L9",
+          "to": "V4K8",
+          "probability": 1
+        },
+        {
+          "from": "V4K8",
+          "to": "F8R1",
+          "probability": 0.5419744378
+        },
+        {
+          "from": "V4K8",
+          "to": "R9X2",
+          "probability": 0.4580255622
+        },
+        {
+          "from": "R9X2",
+          "to": "N3D7",
+          "probability": 1
+        }
+      ],
+      "counts": {
+        "F8R1": 414,
+        "N3D7": 355,
+        "M5W6": 212,
+        "H6P4": 465,
+        "Q7M3": 103,
+        "Z2L9": 349,
+        "V4K8": 349,
+        "R9X2": 153
+      },
+      "transitionCounts": {
+        "H6P4->Z2L9": 246,
+        "Z2L9->V4K8": 349,
+        "V4K8->F8R1": 196,
+        "F8R1->N3D7": 202,
+        "N3D7->H6P4": 355,
+        "H6P4->F8R1": 218,
+        "F8R1->M5W6": 212,
+        "M5W6->Q7M3": 103,
+        "Q7M3->Z2L9": 103,
+        "M5W6->H6P4": 109,
+        "V4K8->R9X2": 153,
+        "R9X2->N3D7": 153
+      },
+      "stationary": [
+        0.16312041665516094,
+        0.14770070729621387,
+        0.0847381102985123,
+        0.18808204050019584,
+        0.044356777094530064,
+        0.15134177360791096,
+        0.15134177360791085,
+        0.06931840093956516
+      ],
+      "fingerprint": "a0cca9e892b9141cc7224d6a741024639ca556a1a1b20baf0f84d3c39d9ae692",
+      "numericDecoyDescription": "Each numeric column is independent i.i.d. Normal(0, sigma^2), sigma=0.72, 0.95, 1.18, 0.84, 1.31 in its actual column order.",
+      "allAllowedEdgesObserved": true,
+      "disallowedTransitionCount": 0
+    },
+    {
+      "id": "B2",
+      "hasHeader": false,
+      "rows": 2600,
+      "columns": 7,
+      "header": null,
+      "typeColumnIndex1Based": 6,
+      "typeColumnName": null,
+      "labels": [
+        "y9b4",
+        "j5s3",
+        "p2h7",
+        "c4t9",
+        "d3r8",
+        "l6v2",
+        "w8n1"
+      ],
+      "edges": [
+        {
+          "from": "y9b4",
+          "to": "j5s3",
+          "probability": 0.5233163906
+        },
+        {
+          "from": "y9b4",
+          "to": "c4t9",
+          "probability": 0.4766836094
+        },
+        {
+          "from": "j5s3",
+          "to": "p2h7",
+          "probability": 1
+        },
+        {
+          "from": "p2h7",
+          "to": "d3r8",
+          "probability": 1
+        },
+        {
+          "from": "c4t9",
+          "to": "d3r8",
+          "probability": 0.4753059864
+        },
+        {
+          "from": "c4t9",
+          "to": "l6v2",
+          "probability": 0.5246940136
+        },
+        {
+          "from": "d3r8",
+          "to": "y9b4",
+          "probability": 0.5084930033
+        },
+        {
+          "from": "d3r8",
+          "to": "w8n1",
+          "probability": 0.4915069967
+        },
+        {
+          "from": "l6v2",
+          "to": "y9b4",
+          "probability": 1
+        },
+        {
+          "from": "w8n1",
+          "to": "j5s3",
+          "probability": 0.4498222895
+        },
+        {
+          "from": "w8n1",
+          "to": "c4t9",
+          "probability": 0.5501777105
+        }
+      ],
+      "counts": {
+        "y9b4": 464,
+        "j5s3": 386,
+        "p2h7": 387,
+        "c4t9": 351,
+        "d3r8": 543,
+        "l6v2": 195,
+        "w8n1": 274
+      },
+      "transitionCounts": {
+        "p2h7->d3r8": 387,
+        "d3r8->y9b4": 269,
+        "y9b4->j5s3": 256,
+        "j5s3->p2h7": 386,
+        "d3r8->w8n1": 274,
+        "w8n1->c4t9": 143,
+        "c4t9->l6v2": 195,
+        "l6v2->y9b4": 195,
+        "y9b4->c4t9": 208,
+        "c4t9->d3r8": 156,
+        "w8n1->j5s3": 130
+      },
+      "stationary": [
+        0.18253646467337056,
+        0.14205611434445847,
+        0.14205611434445845,
+        0.14392518087405565,
+        0.21046461440909361,
+        0.07551668080942023,
+        0.10344483054514318
+      ],
+      "fingerprint": "76ec1c118c743a6d2c04998ca595cab8f1d74fe38dc6292543bc5f8049ade3f6",
+      "numericDecoyDescription": "Each numeric column is independent i.i.d. Laplace(location=0, scale=b), b=0.48, 0.66, 0.83, 1.07, 0.58, 0.91 in its actual column order.",
+      "allAllowedEdgesObserved": true,
+      "disallowedTransitionCount": 0
+    }
+  ]
+}

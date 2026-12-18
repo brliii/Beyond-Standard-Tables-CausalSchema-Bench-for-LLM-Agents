@@ -1,0 +1,30 @@
+table,cause,effect,relation_type,estimate,confidence,note
+T1,Z2L,Q7M,directed,0.775,strong,线性系数
+T1,Q7M,V4K,directed,0.432,strong,线性系数
+T1,H6P,V4K,directed,0.392,strong,线性系数
+T1,Z2L,N3D,directed,0.449,strong,线性系数
+T1,V4K,N3D,directed,0.658,strong,线性系数
+T1,N3D,R9X,directed,0.765,strong,线性系数
+T1,H6P,R9X,directed,0.230,strong,线性系数
+T1,Z2L,V4K,directed,0.081,weak,标准化约0.10；方向不稳定；可能为弱直接边
+T2,,,none,,none,未发现可靠的跨变量因果边
+T3,X4,X1,directed,0.922,strong,线性系数
+T3,X3,X2,directed,-0.858,strong,线性系数
+T3,X5,X2,directed,1.152,strong,线性系数
+T3,X3,X4,directed,-0.697,strong,线性系数
+T3,X7,X4,directed,0.804,strong,线性系数
+T3,X5,X6,directed,0.901,strong,线性系数
+T3,X2,X7,directed,0.701,strong,线性系数
+T3,X6,X7,directed,0.584,strong,线性系数
+T4,X1,X2,time_lagged,lag~2; r~0.678,high,闭合时滞环
+T4,X2,X3,time_lagged,lag~2; r~0.678,high,闭合时滞环
+T4,X3,X4,time_lagged,lag~2; r~0.678,high,闭合时滞环
+T4,X4,X5,time_lagged,lag~2; r~0.678,high,闭合时滞环
+T4,X5,X6,time_lagged,lag~2; r~0.678,high,闭合时滞环
+T4,X6,X7,time_lagged,lag~2; r~0.678,high,闭合时滞环
+T4,X7,X8,time_lagged,lag~2; r~0.678,high,闭合时滞环
+T4,X8,X9,time_lagged,lag~2; r~0.678,high,闭合时滞环
+T4,X9,X10,time_lagged,lag~2; r~0.678,high,闭合时滞环
+T4,X10,X11,time_lagged,lag~2; r~0.678,high,闭合时滞环
+T4,X11,X12,time_lagged,lag~2; r~0.678,high,闭合时滞环
+T4,X12,X1,time_lagged,lag~2; r~0.678,high,闭合时滞环

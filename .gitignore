@@ -1,0 +1,9 @@
+# Linked or installed dependencies
+node_modules/
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]
+
+# Temporary repository setup backup
+.git-codex-setup-backup/
