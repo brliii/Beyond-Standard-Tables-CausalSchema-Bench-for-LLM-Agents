@@ -1,0 +1,27 @@
+{
+  "input_file": "20261218-01a2886d/causal_discovery_blind.xlsx",
+  "sheet_stats": {
+    "T1": {
+      "rows": 721,
+      "cols": 6,
+      "chars": 49920
+    },
+    "T2": {
+      "rows": 421,
+      "cols": 6,
+      "chars": 29111
+    },
+    "T3": {
+      "rows": 960,
+      "cols": 7,
+      "chars": 77431
+    },
+    "T4": {
+      "rows": 480,
+      "cols": 12,
+      "chars": 66187
+    }
+  },
+  "user_content_chars": 223208,
+  "user_content_sha256": "2efd2cfe5c7da71609aa987478a568a3f9d4192b4c16f9aab253cae09efa0f2f"
+}

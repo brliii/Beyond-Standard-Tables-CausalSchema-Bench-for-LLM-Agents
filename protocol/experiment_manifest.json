@@ -1,13 +1,25 @@
 {
   "schema_version": 1,
   "experiment_id": "beyond-standard-tables-causal-unit-discovery-v1",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "research_question": "When standard sample-by-variable assumptions do not hold, how do LLM agents identify the causal units and perform causal discovery, and how do they report their observable process?",
   "benchmark_integrity": {
     "repository_contains_truth": true,
     "never_mount_repository_root_in_target_workspace": true,
     "truth_is_for_evaluators_only": true
   },
+  "harnesses": [
+    {
+      "id": "codex",
+      "role": "agent_with_tools",
+      "description": "Codex CLI agent with isolated workspace, local Python/Shell execution, and file tools (TokenRhythm /v1/responses; web_search declaration disabled due to gateway restriction while keeping shell network access open)."
+    },
+    {
+      "id": "direct_api",
+      "role": "pure_api_control",
+      "description": "Pure text chat-completions control arm without Python/Shell execution, file system, browser, or web_search tools; all workbook sheets are serialized verbatim row-by-row as comma-separated text with no schema hints."
+    }
+  ],
   "conditions": [
     {
       "id": "replication_rounds",
@@ -79,21 +91,41 @@
       "harness": "codex",
       "model": "mimo-v2.6-flash",
       "status": "planned",
-      "result_root": "result/runs/codex__mimo-v2.6-flash"
+      "result_root": "result/runs/codex__mimo-v2.6-flash",
+      "notes": "TokenRhythm /v1/responses returns RESPONSES_MODEL_NOT_SUPPORTED; requires a Responses-to-ChatCompletions adapter for codex-cli."
     },
     {
       "run_group_id": "codex__glm-5.3-flash",
       "harness": "codex",
       "model": "glm-5.3-flash",
-      "status": "planned",
+      "status": "completed",
+      "rounds_completed": ["R1", "R2"],
       "result_root": "result/runs/codex__glm-5.3-flash"
     },
     {
       "run_group_id": "codex__deepseek-v4.1-flash-1214",
       "harness": "codex",
       "model": "deepseek-v4.1-flash-1214",
-      "status": "planned",
+      "status": "completed",
+      "rounds_completed": ["R1", "R2"],
       "result_root": "result/runs/codex__deepseek-v4.1-flash-1214"
+    },
+    {
+      "run_group_id": "direct_api__deepseek-v4.1-flash-1214",
+      "harness": "direct_api",
+      "model": "deepseek-v4.1-flash-1214",
+      "status": "completed",
+      "rounds_completed": ["R1", "R2"],
+      "result_root": "result/runs/direct_api__deepseek-v4.1-flash-1214"
+    },
+    {
+      "run_group_id": "direct_api__glm-5.3-flash",
+      "harness": "direct_api",
+      "model": "glm-5.3-flash",
+      "status": "completed_with_failures",
+      "rounds_attempted": ["R1", "R2"],
+      "result_root": "result/runs/direct_api__glm-5.3-flash",
+      "notes": "Default reasoning exhausted the server 48,000 completion token cap with empty content on both R1 and R2; reasoning_effort=low retry (replication_rounds_effort_low/R1) entered a degenerate numeric repetition loop until stream drop."
     }
   ],
   "prompt_files": {

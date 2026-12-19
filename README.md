@@ -15,13 +15,25 @@
 
 ## 已有模型结果
 
-已有 `deepseek-v4-flash-vision` 在 Codex harness 下的试运行结果，位于 `result/codex with ds api/`。`result/ds harness/` 是另一 harness 的对照结果，不应当作 Codex harness 的重复运行。
+### 历史试运行与早期对照
 
-计划在相同 Codex harness 下继续测试：
+- `result/codex with ds api/`：`deepseek-v4-flash-vision` 在 Codex harness 下的早期试运行结果。
+- `result/ds harness/`：另一 harness（`deepseek-harness`）的对照结果，不应当作 Codex harness 的重复运行。
 
-- `mimo-v2.6-flash`
-- `glm-5.3-flash`
-- `deepseek-v4.1-flash-1214`
+### 规范实验归档（`result/runs/`）
+
+当前已在相同 `replication_rounds` 条件下建立 **Codex harness** 与 **纯 API 对照（`direct_api`）** 两组对照：
+
+| 组别 | Harness | 模型 | R1（T1–T4） | R2（B1/B2 → T5/T6） | 归档路径 |
+| --- | --- | --- | --- | --- | --- |
+| Codex | `codex` | `deepseek-v4.1-flash-1214` | 已完成 | 已完成 | `result/runs/codex__deepseek-v4.1-flash-1214/replication_rounds/` |
+| Codex | `codex` | `glm-5.3-flash` | 已完成 | 已完成 | `result/runs/codex__glm-5.3-flash/replication_rounds/` |
+| 纯 API | `direct_api` | `deepseek-v4.1-flash-1214` | 已完成 | 已完成 | `result/runs/direct_api__deepseek-v4.1-flash-1214/replication_rounds/` |
+| 纯 API | `direct_api` | `glm-5.3-flash` | 48K 思考超限空输出 | 48K 思考超限空输出 | `result/runs/direct_api__glm-5.3-flash/replication_rounds/` |
+
+- **纯 API 对照说明（`direct_api`）**：不挂载 Python/Shell 执行器、文件系统、浏览器或联网工具；仅将当前轮次盲测工作簿的所有工作表逐行以逗号分隔无提示展开为纯文本（浮点保持 8 位小数），沿用与 Codex 组完全一致的两阶段提示词和先冻结后报告流程。
+- **`direct_api__glm-5.3-flash` 补充记录**：在默认思考档位下，模型在 `R1`、`R2` 均因纯文本手算长表耗尽服务端 `48,000` completion tokens 上限（`finish_reason=length`，正文为空）；`result/runs/direct_api__glm-5.3-flash/replication_rounds_effort_low/R1/` 另记录了 `reasoning_effort="low"` 重试时陷入重复输出数值行直至流断开的现象。
+- **待测计划**：`codex__mimo-v2.6-flash`（因当前网关 `/v1/responses` 暂不支持该模型，需配套 Responses→ChatCompletions 本地转发代理后运行）。
 
 模型清单、表编号和提示词路径见 `protocol/experiment_manifest.json`。
 
@@ -58,7 +70,7 @@
 
 ## 结果原则
 
-- 原始发现、原始报告、工具日志和标准化评分表分开保存。
+- 原始发现（`stage1/`）、过程报告（`stage2/`）、完整对话与工具轨迹（`raw/`）、运行元数据（`run.json`）和标准化评分表（`normalized/`）分开保存；其中人工阅读重点查看 `stage1/` 冻结结论与 `stage2/` 过程报告。
 - 先评分冻结的第一阶段因果发现，再评价第二阶段报告。
 - 不把旧结果、其他模型的回答或真值提供给目标模型。
 - 不改写已有试运行目录。新实验使用 `result/runs/` 下的规范路径。

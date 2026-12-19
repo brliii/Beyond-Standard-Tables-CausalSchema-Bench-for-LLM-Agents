@@ -1,0 +1,17 @@
+{
+  "input_file": "20261218-01a2886d-type-causal/type_column_causal_blind.xlsx",
+  "sheet_stats": {
+    "B1": {
+      "rows": 2401,
+      "cols": 6,
+      "chars": 150116
+    },
+    "B2": {
+      "rows": 2600,
+      "cols": 7,
+      "chars": 192333
+    }
+  },
+  "user_content_chars": 342970,
+  "user_content_sha256": "868f63d4fd95448475ad670b030fee0366c4a4f9dfab274cd082a4dc15cd7e49"
+}
