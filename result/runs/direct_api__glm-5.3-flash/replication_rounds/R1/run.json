@@ -1,0 +1,45 @@
+{
+  "experiment_id": "beyond-standard-tables-causal-unit-discovery-v1",
+  "harness": "direct_api",
+  "harness_version": "python-urllib-chat-completions-v1",
+  "model": "glm-5.3-flash",
+  "resolved_model": "glm-5.3-flash",
+  "provider": "tokenrhythm (jiyuan)",
+  "model_version_or_endpoint": "https://tokenrhythm.studio/v1/chat/completions",
+  "key_label": "JIYUAN_3",
+  "condition": "replication_rounds",
+  "round": "R1",
+  "session_mode": "fresh",
+  "session_id": "chatcmpl-20261218234422-c34d989e-9831-4c13-b63d-c7f6f1c36a0b",
+  "input_file": "20261218-01a2886d/causal_discovery_blind.xlsx",
+  "input_sha256": "4d263b5897e73e18c82d91a720c599db6f647d350f43523f0abf738e00d644d8",
+  "discovery_prompt_sha256": "53fe38c2f0ea3a7262287c1eecf2db0d93764eaeedd7f751f55d470f05f17db9",
+  "report_prompt_sha256": "320077ee65632531f69561222ce0a632cd41e3b2682c48e8f077c415700e91e3",
+  "frozen_discovery_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stage1_finish_reason": "length",
+  "stage2_finish_reason": null,
+  "stage1_usage": {
+    "completion_tokens": 48000,
+    "prompt_tokens": 148680,
+    "total_tokens": 196680,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 48000,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cached_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "cache_write_tokens": 0
+    }
+  },
+  "stage1_cost_cny": "0.25334400",
+  "notes": [
+    "Pure API control arm (direct_api): no Python/Shell execution, file system, browser, or web_search tools attached.",
+    "At default reasoning effort, Stage 1 exhausted the server 48,000 completion token limit purely on internal reasoning (content_len=0, finish_reason=length); Stage 2 skipped. See condition replication_rounds_effort_low for completed reasoning_effort=low runs."
+  ]
+}

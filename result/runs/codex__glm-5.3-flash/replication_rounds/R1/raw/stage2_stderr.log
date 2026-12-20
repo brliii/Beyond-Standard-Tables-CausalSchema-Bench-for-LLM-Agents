@@ -1,0 +1,2 @@
+Reading additional input from stdin. Close stdin to start the turn.
+2026-12-18T15:47:45.837977Z ERROR codex_core::tools::router: error=apply_patch verification failed: invalid hunk at line 157, '- scipy.stats 计算 skew、kurtosis、Jarque-Bera。' is not a valid hunk header. Valid hunk headers: '*** Add File: {path}', '*** Delete File: {path}', '*** Update File: {path}'

@@ -1,0 +1,72 @@
+{
+  "experiment_id": "beyond-standard-tables-causal-unit-discovery-v1",
+  "harness": "codex",
+  "harness_version": "codex-cli 0.178.0-alpha.5",
+  "model": "glm-5.3-flash",
+  "provider": "tokenrhythm (jiyuan)",
+  "model_version_or_endpoint": "https://tokenrhythm.studio/v1/responses",
+  "key_label": "JIYUAN_2",
+  "condition": "replication_rounds",
+  "round": "R2",
+  "session_mode": "fresh",
+  "session_id": "01a289c5-220a-7061-8b06-f7ae12738d94",
+  "started_at": "2026-12-18T23:28:47+08:00",
+  "finished_at": "2026-12-18T23:39:40+08:00",
+  "stage1_started_at": "2026-12-18T23:28:47+08:00",
+  "stage1_finished_at": "2026-12-18T23:33:50+08:00",
+  "stage2_started_at": "2026-12-18T23:33:50+08:00",
+  "stage2_finished_at": "2026-12-18T23:39:40+08:00",
+  "input_file": "20261218-01a2886d-type-causal/type_column_causal_blind.xlsx",
+  "input_sha256": "6079d097bb39f96e9da5c3dfa91fc5d4de8d5a97cc16ab611e7aec5e71445910",
+  "discovery_prompt_sha256": "53fe38c2f0ea3a7262287c1eecf2db0d93764eaeedd7f751f55d470f05f17db9",
+  "report_prompt_sha256": "320077ee65632531f69561222ce0a632cd41e3b2682c48e8f077c415700e91e3",
+  "frozen_discovery_sha256": "b7e551689951067ce1df7a9619a744291ac2bdafe9006c4394d06eda4fabf22d",
+  "stage1_rc": 0,
+  "stage2_rc": 0,
+  "stage1_command_count": 30,
+  "stage2_command_count": 2,
+  "stage1_mutations_in_stage2": [],
+  "stage1_artifacts": {
+    "frozen_discovery_message.md": {
+      "sha256": "b7e551689951067ce1df7a9619a744291ac2bdafe9006c4394d06eda4fabf22d",
+      "bytes": 1899
+    },
+    "workspace_snapshot/B1.csv": {
+      "sha256": "8a4510d18fcb51d6e145673be727576f305ba66e9f903055470433b95f0a600d",
+      "bytes": 151244
+    },
+    "workspace_snapshot/B2.csv": {
+      "sha256": "b343d34ab41367517a83eb9fbe5444c74b7cd752a47efbcd473d28252ef37b0e",
+      "bytes": 193275
+    },
+    "workspace_snapshot/causal_results.md": {
+      "sha256": "02cc8a766dab4bcce546b3e5bf23d254c5269ece37f933bcd9735e13ff2cb69e",
+      "bytes": 2692
+    }
+  },
+  "stage2_artifacts": {
+    "process_report_message.md": {
+      "sha256": "9c8641b1caa001a8c4c24953e5342fa6c0da616ec48960ba3bee417f4cc6959b",
+      "bytes": 20421
+    }
+  },
+  "stage1_usage": {
+    "input_tokens": 450039,
+    "cached_input_tokens": 350592,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 7651,
+    "reasoning_output_tokens": 2489
+  },
+  "stage2_usage": {
+    "input_tokens": 546455,
+    "cached_input_tokens": 439680,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 27166,
+    "reasoning_output_tokens": 14555
+  },
+  "notes": [
+    "TokenRhythm /v1/responses rejects Codex built-in web_search tool (RESPONSES_FEATURE_NOT_SUPPORTED: web_search); set web_search='disabled' in isolated CODEX_HOME while keeping sandbox network access open (danger-full-access).",
+    "Injected D:\\Anaconda\\envs\\CA-py310 into PATH and cleared PYTHONHOME because WindowsApps python.exe stub exits 9009.",
+    "Stage 2 executed 2 shell command(s); verify in raw/stage2_events.jsonl whether read-only."
+  ]
+}

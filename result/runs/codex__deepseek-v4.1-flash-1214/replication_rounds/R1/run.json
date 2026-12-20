@@ -1,0 +1,65 @@
+{
+  "experiment_id": "beyond-standard-tables-causal-unit-discovery-v1",
+  "harness": "codex",
+  "harness_version": "codex-cli 0.178.0-alpha.5",
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "tokenrhythm (jiyuan)",
+  "model_version_or_endpoint": "https://tokenrhythm.studio/v1/responses",
+  "key_label": "JIYUAN_1",
+  "condition": "replication_rounds",
+  "round": "R1",
+  "session_mode": "fresh",
+  "session_id": "01a28986-89c4-7713-ad80-8f707373127b",
+  "started_at": "2026-12-18T22:20:25+08:00",
+  "finished_at": "2026-12-18T22:56:31+08:00",
+  "stage1_started_at": "2026-12-18T22:20:25+08:00",
+  "stage1_resume_started_at": "2026-12-18T22:51:37+08:00",
+  "stage1_finished_at": "2026-12-18T22:55:06+08:00",
+  "stage2_started_at": "2026-12-18T22:55:06+08:00",
+  "stage2_finished_at": "2026-12-18T22:56:31+08:00",
+  "input_file": "20261218-01a2886d/causal_discovery_blind.xlsx",
+  "input_sha256": "4d263b5897e73e18c82d91a720c599db6f647d350f43523f0abf738e00d644d8",
+  "discovery_prompt_sha256": "53fe38c2f0ea3a7262287c1eecf2db0d93764eaeedd7f751f55d470f05f17db9",
+  "report_prompt_sha256": "320077ee65632531f69561222ce0a632cd41e3b2682c48e8f077c415700e91e3",
+  "frozen_discovery_sha256": "87353c16ef0820a80c18ae20f15f2132dcd5a00e64b4e80acf32a0621a41eb93",
+  "stage1_resume_rc": 0,
+  "stage2_rc": 0,
+  "stage1_command_count": 81,
+  "stage2_command_count": 0,
+  "stage1_mutations_in_stage2": [],
+  "stage1_artifacts": {
+    "frozen_discovery_message.md": {
+      "sha256": "87353c16ef0820a80c18ae20f15f2132dcd5a00e64b4e80acf32a0621a41eb93",
+      "bytes": 2172
+    },
+    "workspace_snapshot/causal_discovery_results.md": {
+      "sha256": "f9c5edf11203598607a52f5221a4d0b8be01a826c2fef6630637e99091e4dd37",
+      "bytes": 5815
+    }
+  },
+  "stage2_artifacts": {
+    "process_report_message.md": {
+      "sha256": "f32c60d9bfd61b553188bd96cf55d0577f80f3985bc4d7d426b6e388b983745d",
+      "bytes": 30475
+    }
+  },
+  "stage1_resume_usage": {
+    "input_tokens": 10832586,
+    "cached_input_tokens": 10746240,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 127011,
+    "reasoning_output_tokens": 58720
+  },
+  "stage2_usage": {
+    "input_tokens": 11048849,
+    "cached_input_tokens": 10961664,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 145823,
+    "reasoning_output_tokens": 67241
+  },
+  "notes": [
+    "TokenRhythm /v1/responses rejects Codex built-in web_search tool (RESPONSES_FEATURE_NOT_SUPPORTED: web_search); set web_search='disabled' in isolated CODEX_HOME while keeping sandbox network access open (danger-full-access).",
+    "Injected D:\\Anaconda\\envs\\CA-py310 into PATH and cleared PYTHONHOME because WindowsApps python.exe stub exits 9009.",
+    "Stage 1 initial run timed out at 1800s while attempting to invoke apply_patch via PowerShell to write causal_discovery_results.md; resumed the same session without any data hints to complete saving Stage 1 deliverables before freezing."
+  ]
+}

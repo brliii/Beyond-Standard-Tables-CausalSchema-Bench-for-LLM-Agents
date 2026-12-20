@@ -1,0 +1,72 @@
+{
+  "experiment_id": "beyond-standard-tables-causal-unit-discovery-v1",
+  "harness": "direct_api",
+  "harness_version": "python-urllib-chat-completions-v1",
+  "model": "deepseek-v4.1-flash-1214",
+  "resolved_model": "deepseek-v4.1-flash-1214",
+  "provider": "tokenrhythm (jiyuan)",
+  "model_version_or_endpoint": "https://tokenrhythm.studio/v1/chat/completions",
+  "key_label": "JIYUAN_3",
+  "condition": "replication_rounds",
+  "round": "R1",
+  "session_mode": "fresh",
+  "session_id": "7b7c5c5a-13cf-4384-b378-fbae3666c4af -> 04830221-6610-4252-aac3-7b50317708c8",
+  "started_at": "2026-12-18T23:35:01+08:00",
+  "finished_at": "2026-12-18T23:39:44+08:00",
+  "stage1_started_at": "2026-12-18T23:35:01+08:00",
+  "stage1_finished_at": "2026-12-18T23:39:11+08:00",
+  "stage2_started_at": "2026-12-18T23:39:11+08:00",
+  "stage2_finished_at": "2026-12-18T23:39:44+08:00",
+  "input_file": "20261218-01a2886d/causal_discovery_blind.xlsx",
+  "input_sha256": "4d263b5897e73e18c82d91a720c599db6f647d350f43523f0abf738e00d644d8",
+  "discovery_prompt_sha256": "53fe38c2f0ea3a7262287c1eecf2db0d93764eaeedd7f751f55d470f05f17db9",
+  "report_prompt_sha256": "320077ee65632531f69561222ce0a632cd41e3b2682c48e8f077c415700e91e3",
+  "frozen_discovery_sha256": "c462f2b4c3e040a26bfc5a55a13d58d1ae23bb2d9d0ce76a962ef3a708d1eda2",
+  "stage1_finish_reason": "stop",
+  "stage2_finish_reason": "stop",
+  "stage1_artifacts": {
+    "frozen_discovery_message.md": {
+      "sha256": "c462f2b4c3e040a26bfc5a55a13d58d1ae23bb2d9d0ce76a962ef3a708d1eda2",
+      "bytes": 7721
+    }
+  },
+  "stage2_artifacts": {
+    "process_report_message.md": {
+      "sha256": "d95a089253782de8735f148cd273c0b38bd52322bba5871b06bcf67753f7428e",
+      "bytes": 22431
+    }
+  },
+  "stage1_usage": {
+    "completion_tokens": 61238,
+    "prompt_tokens": 117683,
+    "total_tokens": 178921,
+    "completion_tokens_details": {
+      "reasoning_tokens": 58992
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 117504
+    },
+    "prompt_cache_hit_tokens": 117504,
+    "prompt_cache_miss_tokens": 179
+  },
+  "stage2_usage": {
+    "completion_tokens": 8406,
+    "prompt_tokens": 120674,
+    "total_tokens": 129080,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2283
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 117632
+    },
+    "prompt_cache_hit_tokens": 117632,
+    "prompt_cache_miss_tokens": 3042
+  },
+  "stage1_cost_cny": "0.24748108",
+  "stage2_cost_cny": "0.03901864",
+  "notes": [
+    "Pure API control arm (direct_api): no Python/Shell execution, file system, browser, or web_search tools attached.",
+    "Workbook cells serialized verbatim row-by-row as comma-separated text (floats formatted to 8 decimals as stored) with neutral sheet headers and no schema/orientation hints.",
+    "max_tokens=131072, stream=True."
+  ]
+}
